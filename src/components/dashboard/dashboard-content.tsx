@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -29,9 +29,10 @@ export default function DashboardContent() {
     setInterfaces(prev => prev.map(i => {
       if (i.name === name) {
         const newStatus = i.status === 'up' ? 'down' : 'up';
+        const translatedStatus = newStatus === 'up' ? 'ACTIVA' : 'INACTIVA';
         toast({
-          title: `Interface ${name} updated`,
-          description: `Status changed to ${newStatus.toUpperCase()}`,
+          title: `Interfaz ${name} actualizada`,
+          description: `El estado ha cambiado a ${translatedStatus}`,
         });
         return { ...i, status: newStatus };
       }
@@ -43,7 +44,7 @@ export default function DashboardContent() {
     setIsRefreshing(true);
     setTimeout(() => {
       setIsRefreshing(false);
-      toast({ title: "Interfaces Synced", description: "Successfully fetched latest status from FortiGate-50E." });
+      toast({ title: "Interfaces Sincronizadas", description: "Estado actualizado exitosamente desde FortiGate-50E." });
     }, 800);
   };
 
@@ -52,9 +53,9 @@ export default function DashboardContent() {
     try {
       const result = await summarizeFortiGateConfig({ fortiGateConfig: MOCK_SHOW_RUN });
       setAiSummary(result.summary);
-      toast({ title: "AI Summary Complete", description: "Config processed successfully." });
+      toast({ title: "Resumen de IA Completado", description: "Configuración procesada con éxito." });
     } catch (error) {
-      toast({ variant: "destructive", title: "AI Error", description: "Failed to process configuration." });
+      toast({ variant: "destructive", title: "Error de IA", description: "No se pudo procesar la configuración." });
     } finally {
       setIsSummarizing(false);
     }
@@ -66,21 +67,21 @@ export default function DashboardContent() {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <Shield className="w-5 h-5 text-primary" />
-            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Connected Device</span>
+            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Dispositivo Conectado</span>
           </div>
           <div className="flex items-center gap-3">
-            <h2 className="text-2xl font-bold font-headline">FortiGate-50E-Office</h2>
+            <h2 className="text-2xl font-bold font-headline">FortiGate-50E-Oficina</h2>
             <Badge variant="outline" className="border-accent/50 text-accent font-mono">192.168.1.1</Badge>
           </div>
         </div>
         <div className="flex items-center gap-2">
           <Button variant="outline" size="sm" onClick={handleRefresh} disabled={isRefreshing}>
             <RefreshCw className={`w-4 h-4 mr-2 ${isRefreshing ? 'animate-spin' : ''}`} />
-            Refresh
+            Actualizar
           </Button>
           <Button variant="default" size="sm">
             <Server className="w-4 h-4 mr-2" />
-            Manage Device
+            Gestionar Dispositivo
           </Button>
         </div>
       </header>
@@ -93,7 +94,7 @@ export default function DashboardContent() {
           </TabsTrigger>
           <TabsTrigger value="config" className="data-[state=active]:bg-background data-[state=active]:text-primary">
             <Terminal className="w-4 h-4 mr-2" />
-            Running Config
+            Config. en Ejecución
           </TabsTrigger>
         </TabsList>
 
@@ -101,13 +102,13 @@ export default function DashboardContent() {
           <Card className="border-border bg-card/50 backdrop-blur-sm">
             <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
               <div>
-                <CardTitle className="text-lg font-semibold">Interface Status</CardTitle>
-                <CardDescription>Live monitoring and administrative controls</CardDescription>
+                <CardTitle className="text-lg font-semibold">Estado de Interfaces</CardTitle>
+                <CardDescription>Monitoreo en vivo y controles administrativos</CardDescription>
               </div>
               <div className="relative w-full max-w-[240px]">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                 <Input 
-                  placeholder="Filter interfaces..." 
+                  placeholder="Filtrar interfaces..." 
                   className="pl-9 bg-background/50" 
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -119,12 +120,12 @@ export default function DashboardContent() {
                 <table className="w-full text-sm">
                   <thead className="text-muted-foreground border-b border-border">
                     <tr>
-                      <th className="text-left py-3 px-4 font-medium">Name</th>
-                      <th className="text-left py-3 px-4 font-medium">Status</th>
-                      <th className="text-left py-3 px-4 font-medium">IP Address</th>
-                      <th className="text-left py-3 px-4 font-medium">Type</th>
-                      <th className="text-left py-3 px-4 font-medium">Speed</th>
-                      <th className="text-right py-3 px-4 font-medium">Action</th>
+                      <th className="text-left py-3 px-4 font-medium">Nombre</th>
+                      <th className="text-left py-3 px-4 font-medium">Estado</th>
+                      <th className="text-left py-3 px-4 font-medium">Dirección IP</th>
+                      <th className="text-left py-3 px-4 font-medium">Tipo</th>
+                      <th className="text-left py-3 px-4 font-medium">Velocidad</th>
+                      <th className="text-right py-3 px-4 font-medium">Acción</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
@@ -135,7 +136,7 @@ export default function DashboardContent() {
                           <div className="flex items-center gap-2">
                             <div className={`w-2 h-2 rounded-full ${iface.status === 'up' ? 'bg-accent shadow-[0_0_8px_rgba(74,201,228,0.5)]' : 'bg-destructive shadow-[0_0_8px_rgba(239,68,68,0.5)]'}`} />
                             <span className={iface.status === 'up' ? 'text-accent' : 'text-destructive'}>
-                              {iface.status.toUpperCase()}
+                              {iface.status === 'up' ? 'ACTIVA' : 'INACTIVA'}
                             </span>
                           </div>
                         </td>
@@ -168,12 +169,12 @@ export default function DashboardContent() {
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-lg font-semibold flex items-center gap-2">
                     <Terminal className="w-5 h-5 text-primary" />
-                    Running Configuration
+                    Configuración en Ejecución
                   </CardTitle>
                   <Button variant="outline" size="sm" onClick={() => {
                     navigator.clipboard.writeText(MOCK_SHOW_RUN);
-                    toast({ title: "Copied", description: "Config copied to clipboard." });
-                  }}>Copy to Clipboard</Button>
+                    toast({ title: "Copiado", description: "Configuración copiada al portapapeles." });
+                  }}>Copiar al Portapapeles</Button>
                 </div>
               </CardHeader>
               <CardContent className="p-0">
@@ -188,9 +189,9 @@ export default function DashboardContent() {
                 <CardHeader>
                   <CardTitle className="text-md font-semibold flex items-center gap-2">
                     <BrainCircuit className="w-5 h-5 text-primary" />
-                    AI Assistant
+                    Asistente de IA
                   </CardTitle>
-                  <CardDescription>Generate a smart summary of your current configuration using Gemini.</CardDescription>
+                  <CardDescription>Genere un resumen inteligente de su configuración actual usando Gemini.</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <Button 
@@ -199,7 +200,7 @@ export default function DashboardContent() {
                     disabled={isSummarizing}
                   >
                     {isSummarizing ? <RefreshCw className="w-4 h-4 mr-2 animate-spin" /> : <Zap className="w-4 h-4 mr-2" />}
-                    {isSummarizing ? "Analyzing Config..." : "Summarize with AI"}
+                    {isSummarizing ? "Analizando Configuración..." : "Resumir con IA"}
                   </Button>
                   
                   {isSummarizing && (
@@ -220,11 +221,11 @@ export default function DashboardContent() {
 
               <Card className="border-border bg-card/50">
                 <CardHeader>
-                  <CardTitle className="text-md font-semibold">Device Info</CardTitle>
+                  <CardTitle className="text-md font-semibold">Info. del Dispositivo</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Model</span>
+                    <span className="text-muted-foreground">Modelo</span>
                     <span className="font-medium">FortiGate 50E</span>
                   </div>
                   <div className="flex justify-between text-sm">
@@ -232,11 +233,11 @@ export default function DashboardContent() {
                     <span className="font-medium">v7.2.1 build1244</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Uptime</span>
+                    <span className="text-muted-foreground">Tiempo de Actividad</span>
                     <span className="font-medium">12d 4h 32m</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Serial</span>
+                    <span className="text-muted-foreground">Serie</span>
                     <span className="font-mono">FGT50E-XF12-8822</span>
                   </div>
                 </CardContent>

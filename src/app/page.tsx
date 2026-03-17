@@ -17,7 +17,7 @@ export default function Home() {
           </h1>
         </div>
         <p className="text-muted-foreground text-lg max-w-md mx-auto">
-          Secure, real-time management dashboard for your FortiGate 50E infrastructure.
+          Panel de gestión seguro y en tiempo real para su infraestructura FortiGate 50E.
         </p>
       </header>
 
@@ -26,38 +26,38 @@ export default function Home() {
           <div className="p-4 bg-accent/10 rounded-full mb-4">
             <Network className="w-8 h-8 text-accent" />
           </div>
-          <h3 className="text-xl font-semibold mb-2">Live Status</h3>
-          <p className="text-sm text-muted-foreground">Monitor all physical and logical interfaces with real-time operational feedback.</p>
+          <h3 className="text-xl font-semibold mb-2">Estado en Vivo</h3>
+          <p className="text-sm text-muted-foreground">Monitoree todas las interfaces físicas y lógicas con retroalimentación operativa en tiempo real.</p>
         </div>
         
         <div className="bg-card p-8 rounded-2xl border border-border flex flex-col items-center">
           <div className="p-4 bg-primary/10 rounded-full mb-4">
             <Activity className="w-8 h-8 text-primary" />
           </div>
-          <h3 className="text-xl font-semibold mb-2">Active Control</h3>
-          <p className="text-sm text-muted-foreground">Remotely administrative up or down interfaces directly from your secure web panel.</p>
+          <h3 className="text-xl font-semibold mb-2">Control Activo</h3>
+          <p className="text-sm text-muted-foreground">Administre de forma remota el estado de las interfaces directamente desde su panel web seguro.</p>
         </div>
 
         <div className="bg-card p-8 rounded-2xl border border-border flex flex-col items-center">
           <div className="p-4 bg-accent/10 rounded-full mb-4">
             <Shield className="w-8 h-8 text-accent" />
           </div>
-          <h3 className="text-xl font-semibold mb-2">AI Insights</h3>
-          <p className="text-sm text-muted-foreground">Leverage GenAI to instantly summarize complex 'show run' configurations into readable reports.</p>
+          <h3 className="text-xl font-semibold mb-2">Perspectivas de IA</h3>
+          <p className="text-sm text-muted-foreground">Aproveche la IA Generativa para resumir instantáneamente configuraciones 'show run' complejas en informes legibles.</p>
         </div>
       </main>
 
       <div className="relative">
         <Link href="/dashboard">
           <Button size="lg" className="h-14 px-10 text-lg rounded-full font-semibold shadow-lg shadow-primary/20 transition-all hover:scale-105 active:scale-95">
-            Access Dashboard
+            Acceder al Panel
             <ArrowRight className="ml-2 w-5 h-5" />
           </Button>
         </Link>
       </div>
 
       <footer className="mt-24 text-muted-foreground text-xs">
-        <p>© 2024 FortiLink Dash. Professional Network Management Tool.</p>
+        <p>© 2024 FortiLink Dash. Herramienta Profesional de Gestión de Red.</p>
       </footer>
     </div>
   );

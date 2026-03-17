@@ -1,10 +1,10 @@
 'use server';
 /**
- * @fileOverview A Genkit flow for summarizing FortiGate running configurations.
+ * @fileOverview Un flujo de Genkit para resumir configuraciones en ejecución de FortiGate.
  *
- * - summarizeFortiGateConfig - A function that processes a FortiGate configuration and returns a high-level summary.
- * - SummarizeFortiGateConfigInput - The input type for the summarizeFortiGateConfig function.
- * - SummarizeFortiGateConfigOutput - The return type for the summarizeFortiGateConfig function.
+ * - summarizeFortiGateConfig - Función que procesa una configuración de FortiGate y devuelve un resumen de alto nivel.
+ * - SummarizeFortiGateConfigInput - El tipo de entrada para la función summarizeFortiGateConfig.
+ * - SummarizeFortiGateConfigOutput - El tipo de salida para la función summarizeFortiGateConfig.
  */
 
 import {ai} from '@/ai/genkit';
@@ -13,7 +13,7 @@ import {z} from 'genkit';
 const SummarizeFortiGateConfigInputSchema = z.object({
   fortiGateConfig: z
     .string()
-    .describe('The complete running configuration of the FortiGate 50E device.'),
+    .describe('La configuración completa en ejecución del dispositivo FortiGate 50E.'),
 });
 export type SummarizeFortiGateConfigInput = z.infer<
   typeof SummarizeFortiGateConfigInputSchema
@@ -23,7 +23,7 @@ const SummarizeFortiGateConfigOutputSchema = z.object({
   summary: z
     .string()
     .describe(
-      'A concise, high-level summary of the FortiGate running configuration, highlighting key settings and policies.'
+      'Un resumen conciso y de alto nivel de la configuración en ejecución de FortiGate, destacando ajustes clave y políticas.'
     ),
 });
 export type SummarizeFortiGateConfigOutput = z.infer<
@@ -40,18 +40,18 @@ const prompt = ai.definePrompt({
   name: 'summarizeFortiGateConfigPrompt',
   input: {schema: SummarizeFortiGateConfigInputSchema},
   output: {schema: SummarizeFortiGateConfigOutputSchema},
-  prompt: `You are an expert network administrator specializing in FortiGate firewalls. Your task is to analyze the provided FortiGate running configuration and generate a concise, high-level summary of its key settings and policies. Focus on important aspects such as:
-- Overall device role (e.g., firewall, router, VPN gateway)
-- Major network interfaces and their IP configurations
-- Significant firewall policies (e.g., allow/deny rules, NAT)
-- VPN configurations (if present)
-- Routing protocols
-- Security profiles (e.g., antivirus, web filter, IPS)
-- Any notable custom configurations or deviations from defaults
+  prompt: `Eres un administrador de red experto especializado en firewalls FortiGate. Tu tarea es analizar la configuración en ejecución proporcionada de un FortiGate y generar un resumen conciso y de alto nivel en ESPAÑOL. Céntrate en aspectos importantes como:
+- Rol general del dispositivo (ej. firewall, router, gateway VPN)
+- Interfaces de red principales y sus configuraciones IP
+- Políticas de firewall significativas (ej. reglas de permitir/denegar, NAT)
+- Configuraciones de VPN (si están presentes)
+- Protocolos de enrutamiento
+- Perfiles de seguridad (ej. antivirus, filtro web, IPS)
+- Cualquier configuración personalizada notable o desviaciones de los valores predeterminados
 
-Ensure the summary is easy to understand for another network administrator and highlights critical security and network connectivity elements.
+Asegúrate de que el resumen sea fácil de entender para otro administrador de red y resalte los elementos críticos de seguridad y conectividad de red. RESPONDE SIEMPRE EN ESPAÑOL.
 
-FortiGate Running Configuration:
+Configuración en Ejecución de FortiGate:
 {{{fortiGateConfig}}}`,
 });
 
