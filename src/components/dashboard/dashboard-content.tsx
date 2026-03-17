@@ -217,10 +217,6 @@ export default function DashboardContent() {
                     <Terminal className="w-5 h-5 text-primary" />
                     Vista de Configuración de Sistema
                   </CardTitle>
-                  <Button variant="outline" size="sm" onClick={() => {
-                    navigator.clipboard.writeText(MOCK_SHOW_RUN);
-                    toast({ title: "Copiado", description: "Configuración CLI copiada al portapapeles." });
-                  }}>Exportar CLI</Button>
                 </div>
               </CardHeader>
               <CardContent className="p-0">
