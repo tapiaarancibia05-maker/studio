@@ -6,18 +6,14 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
-import { Shield, RefreshCw, Server, Search, Terminal, Zap, Power, PowerOff, BrainCircuit } from 'lucide-react';
+import { Shield, RefreshCw, Server, Search, Terminal, Zap, Power, PowerOff } from 'lucide-react';
 import { MOCK_INTERFACES, MOCK_SHOW_RUN, FortiInterface } from '@/lib/mock-fortigate';
-import { summarizeFortiGateConfig } from '@/ai/flows/summarize-fortigate-config';
-import { Skeleton } from '@/components/ui/skeleton';
 import { toast } from '@/hooks/use-toast';
 
 export default function DashboardContent() {
   const [interfaces, setInterfaces] = useState<FortiInterface[]>(MOCK_INTERFACES);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
-  const [aiSummary, setAiSummary] = useState<string | null>(null);
-  const [isSummarizing, setIsSummarizing] = useState(false);
   const [activeTab, setActiveTab] = useState('interfaces');
 
   const filteredInterfaces = interfaces.filter(i => 
@@ -46,19 +42,6 @@ export default function DashboardContent() {
       setIsRefreshing(false);
       toast({ title: "Interfaces Sincronizadas", description: "Estado actualizado exitosamente desde FortiGate-50E." });
     }, 800);
-  };
-
-  const handleSummarize = async () => {
-    setIsSummarizing(true);
-    try {
-      const result = await summarizeFortiGateConfig({ fortiGateConfig: MOCK_SHOW_RUN });
-      setAiSummary(result.summary);
-      toast({ title: "Resumen de IA Completado", description: "Configuración procesada con éxito." });
-    } catch (error) {
-      toast({ variant: "destructive", title: "Error de IA", description: "No se pudo procesar la configuración." });
-    } finally {
-      setIsSummarizing(false);
-    }
   };
 
   return (
@@ -185,43 +168,10 @@ export default function DashboardContent() {
             </Card>
 
             <div className="space-y-6">
-              <Card className="border-border bg-primary/5 border-primary/20">
-                <CardHeader>
-                  <CardTitle className="text-md font-semibold flex items-center gap-2">
-                    <BrainCircuit className="w-5 h-5 text-primary" />
-                    Asistente de IA
-                  </CardTitle>
-                  <CardDescription>Genere un resumen inteligente de su configuración actual usando Gemini.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <Button 
-                    className="w-full shadow-lg shadow-primary/20 mb-4" 
-                    onClick={handleSummarize}
-                    disabled={isSummarizing}
-                  >
-                    {isSummarizing ? <RefreshCw className="w-4 h-4 mr-2 animate-spin" /> : <Zap className="w-4 h-4 mr-2" />}
-                    {isSummarizing ? "Analizando Configuración..." : "Resumir con IA"}
-                  </Button>
-                  
-                  {isSummarizing && (
-                    <div className="space-y-2">
-                      <Skeleton className="h-4 w-full" />
-                      <Skeleton className="h-4 w-[90%]" />
-                      <Skeleton className="h-4 w-[85%]" />
-                    </div>
-                  )}
-
-                  {aiSummary && !isSummarizing && (
-                    <div className="p-4 rounded-lg bg-background/50 border border-primary/20 text-sm leading-relaxed text-muted-foreground animate-in zoom-in-95 duration-300">
-                      <p className="whitespace-pre-line">{aiSummary}</p>
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
-
               <Card className="border-border bg-card/50">
                 <CardHeader>
                   <CardTitle className="text-md font-semibold">Info. del Dispositivo</CardTitle>
+                  <CardDescription>Detalles técnicos del hardware</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="flex justify-between text-sm">
@@ -242,6 +192,10 @@ export default function DashboardContent() {
                   </div>
                 </CardContent>
               </Card>
+
+              <div className="p-6 rounded-xl border border-dashed border-border bg-muted/20 text-center">
+                <p className="text-sm text-muted-foreground">No hay más herramientas disponibles para esta vista.</p>
+              </div>
             </div>
           </div>
         </TabsContent>

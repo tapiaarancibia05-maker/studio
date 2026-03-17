@@ -21,7 +21,7 @@ export default function Home() {
         </p>
       </header>
 
-      <main className="grid gap-8 max-w-5xl w-full grid-cols-1 md:grid-cols-3 mb-16 relative">
+      <main className="grid gap-8 max-w-4xl w-full grid-cols-1 md:grid-cols-2 mb-16 relative">
         <div className="bg-card p-8 rounded-2xl border border-border flex flex-col items-center">
           <div className="p-4 bg-accent/10 rounded-full mb-4">
             <Network className="w-8 h-8 text-accent" />
@@ -36,14 +36,6 @@ export default function Home() {
           </div>
           <h3 className="text-xl font-semibold mb-2">Control Activo</h3>
           <p className="text-sm text-muted-foreground">Administre de forma remota el estado de las interfaces directamente desde su panel web seguro.</p>
-        </div>
-
-        <div className="bg-card p-8 rounded-2xl border border-border flex flex-col items-center">
-          <div className="p-4 bg-accent/10 rounded-full mb-4">
-            <Shield className="w-8 h-8 text-accent" />
-          </div>
-          <h3 className="text-xl font-semibold mb-2">Perspectivas de IA</h3>
-          <p className="text-sm text-muted-foreground">Aproveche la IA Generativa para resumir instantáneamente configuraciones 'show run' complejas en informes legibles.</p>
         </div>
       </main>
 
