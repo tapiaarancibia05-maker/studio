@@ -2,8 +2,8 @@ import type {Metadata} from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'FortiLink Dash | FortiGate 50E Management',
-  description: 'Advanced Network Dashboard for FortiGate 50E Devices',
+  title: 'FortiLink Dash | Gestión de FortiGate 50E',
+  description: 'Panel de Red Avanzado para la administración de dispositivos FortiGate 50E.',
 };
 
 export default function RootLayout({
@@ -12,7 +12,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="es" className="dark">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
