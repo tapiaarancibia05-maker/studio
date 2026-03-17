@@ -6,7 +6,29 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
-import { Shield, RefreshCw, Server, Search, Terminal, Zap, Power, PowerOff } from 'lucide-react';
+import { 
+  Dialog, 
+  DialogContent, 
+  DialogHeader, 
+  DialogTitle, 
+  DialogDescription, 
+  DialogFooter,
+  DialogClose
+} from '@/components/ui/dialog';
+import { 
+  Shield, 
+  RefreshCw, 
+  Server, 
+  Search, 
+  Terminal, 
+  Zap, 
+  Power, 
+  PowerOff,
+  Settings,
+  Cpu,
+  Save,
+  RotateCcw
+} from 'lucide-react';
 import { MOCK_INTERFACES, MOCK_SHOW_RUN, FortiInterface } from '@/lib/mock-fortigate';
 import { toast } from '@/hooks/use-toast';
 
@@ -15,6 +37,7 @@ export default function DashboardContent() {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [activeTab, setActiveTab] = useState('interfaces');
+  const [isManageDialogOpen, setIsManageDialogOpen] = useState(false);
 
   const filteredInterfaces = interfaces.filter(i => 
     i.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -44,6 +67,14 @@ export default function DashboardContent() {
     }, 800);
   };
 
+  const handleAdminAction = (action: string) => {
+    toast({
+      title: "Acción Administrativa",
+      description: `Iniciando proceso de: ${action}...`,
+    });
+    setIsManageDialogOpen(false);
+  };
+
   return (
     <div className="flex-1 overflow-auto p-4 md:p-8">
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
@@ -62,7 +93,7 @@ export default function DashboardContent() {
             <RefreshCw className={`w-4 h-4 mr-2 ${isRefreshing ? 'animate-spin' : ''}`} />
             Actualizar
           </Button>
-          <Button variant="default" size="sm">
+          <Button variant="default" size="sm" onClick={() => setIsManageDialogOpen(true)}>
             <Server className="w-4 h-4 mr-2" />
             Gestionar Dispositivo
           </Button>
@@ -200,6 +231,58 @@ export default function DashboardContent() {
           </div>
         </TabsContent>
       </Tabs>
+
+      {/* Diálogo de Gestión de Dispositivo */}
+      <Dialog open={isManageDialogOpen} onOpenChange={setIsManageDialogOpen}>
+        <DialogContent className="sm:max-w-[425px]">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Settings className="w-5 h-5 text-primary" />
+              Gestión del Dispositivo
+            </DialogTitle>
+            <DialogDescription>
+              Seleccione una acción administrativa para el FortiGate-50E-Oficina.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="grid gap-4 py-4">
+            <div className="grid grid-cols-1 gap-2">
+              <Button variant="outline" className="justify-start gap-3 h-12" onClick={() => handleAdminAction("Reiniciar Sistema")}>
+                <RotateCcw className="w-4 h-4 text-accent" />
+                <div className="text-left">
+                  <div className="text-sm font-semibold">Reiniciar</div>
+                  <div className="text-xs text-muted-foreground">Reinicia el hardware de forma segura.</div>
+                </div>
+              </Button>
+              <Button variant="outline" className="justify-start gap-3 h-12" onClick={() => handleAdminAction("Guardar Configuración")}>
+                <Save className="w-4 h-4 text-primary" />
+                <div className="text-left">
+                  <div className="text-sm font-semibold">Guardar Cambios</div>
+                  <div className="text-xs text-muted-foreground">Asegura la configuración actual en la memoria flash.</div>
+                </div>
+              </Button>
+              <Button variant="outline" className="justify-start gap-3 h-12" onClick={() => handleAdminAction("Diagnóstico de CPU")}>
+                <Cpu className="w-4 h-4 text-foreground" />
+                <div className="text-left">
+                  <div className="text-sm font-semibold">Diagnóstico</div>
+                  <div className="text-xs text-muted-foreground">Ejecuta pruebas de rendimiento del procesador.</div>
+                </div>
+              </Button>
+              <Button variant="destructive" className="justify-start gap-3 h-12" onClick={() => handleAdminAction("Apagar Sistema")}>
+                <PowerOff className="w-4 h-4" />
+                <div className="text-left">
+                  <div className="text-sm font-semibold text-destructive-foreground">Apagar</div>
+                  <div className="text-xs text-destructive-foreground/70">Cierra todas las sesiones y apaga el dispositivo.</div>
+                </div>
+              </Button>
+            </div>
+          </div>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button type="button" variant="secondary">Cerrar</Button>
+            </DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
