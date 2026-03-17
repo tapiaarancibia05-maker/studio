@@ -1,3 +1,16 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-dashboard",
+      "description": "Abstract network monitoring dashboard visualization",
+      "imageUrl": "https://images.unsplash.com/photo-1551288049-bbda48658a7d?q=80&w=1200&h=600&auto=format&fit=crop",
+      "imageHint": "network dashboard"
+    },
+    {
+      "id": "security-tech",
+      "description": "Modern data center security hardware",
+      "imageUrl": "https://images.unsplash.com/photo-1558494949-ef010cbdcc48?q=80&w=800&h=800&auto=format&fit=crop",
+      "imageHint": "security server"
+    }
+  ]
 }
