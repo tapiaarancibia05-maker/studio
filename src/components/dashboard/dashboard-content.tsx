@@ -44,6 +44,7 @@ import { toast } from '@/hooks/use-toast';
 export default function DashboardContent() {
   const [interfaces, setInterfaces] = useState<FortiInterface[]>(MOCK_INTERFACES);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [isConfigRefreshing, setIsConfigRefreshing] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [activeTab, setActiveTab] = useState('interfaces');
   const [isManageDialogOpen, setIsManageDialogOpen] = useState(false);
@@ -77,6 +78,17 @@ export default function DashboardContent() {
         description: "Estado actualizado exitosamente desde el hardware FortiGate-50E." 
       });
     }, 800);
+  };
+
+  const handleRefreshConfig = () => {
+    setIsConfigRefreshing(true);
+    setTimeout(() => {
+      setIsConfigRefreshing(false);
+      toast({ 
+        title: "Configuración Actualizada", 
+        description: "Se ha recuperado la última configuración 'show run' del sistema." 
+      });
+    }, 1200);
   };
 
   const handleAdminAction = (action: string) => {
@@ -217,12 +229,32 @@ export default function DashboardContent() {
                     <Terminal className="w-5 h-5 text-primary" />
                     Vista de Configuración de Sistema
                   </CardTitle>
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    onClick={handleRefreshConfig} 
+                    disabled={isConfigRefreshing}
+                    className="h-8 border-primary/20 hover:bg-primary/10"
+                  >
+                    <RefreshCw className={`w-3.5 h-3.5 mr-2 ${isConfigRefreshing ? 'animate-spin' : ''}`} />
+                    Actualizar
+                  </Button>
                 </div>
               </CardHeader>
               <CardContent className="p-0">
-                <pre className="config-viewer p-6 text-xs overflow-auto max-h-[600px] font-code bg-background/50 text-foreground/90 leading-relaxed">
-                  {MOCK_SHOW_RUN}
-                </pre>
+                <div className="relative">
+                  {isConfigRefreshing && (
+                    <div className="absolute inset-0 bg-background/60 backdrop-blur-[1px] z-10 flex items-center justify-center">
+                      <div className="flex flex-col items-center gap-2">
+                        <RefreshCw className="w-8 h-8 text-primary animate-spin" />
+                        <span className="text-xs font-medium text-primary uppercase tracking-widest">Sincronizando CLI...</span>
+                      </div>
+                    </div>
+                  )}
+                  <pre className="config-viewer p-6 text-xs overflow-auto max-h-[600px] font-code bg-background/50 text-foreground/90 leading-relaxed">
+                    {MOCK_SHOW_RUN}
+                  </pre>
+                </div>
               </CardContent>
             </Card>
 
