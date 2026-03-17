@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -28,7 +29,8 @@ import {
   Cpu,
   Save,
   RotateCcw,
-  Info
+  Info,
+  Home
 } from 'lucide-react';
 import { 
   Tooltip,
@@ -99,6 +101,12 @@ export default function DashboardContent() {
           </div>
         </div>
         <div className="flex items-center gap-2">
+          <Link href="/">
+            <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground">
+              <Home className="w-4 h-4 mr-2" />
+              Inicio
+            </Button>
+          </Link>
           <Button variant="outline" size="sm" onClick={handleRefresh} disabled={isRefreshing}>
             <RefreshCw className={`w-4 h-4 mr-2 ${isRefreshing ? 'animate-spin' : ''}`} />
             Sincronizar
