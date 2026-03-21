@@ -1,7 +1,6 @@
 import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
-  /* opciones de configuración aquí */
   typescript: {
     ignoreBuildErrors: true,
   },
@@ -30,6 +29,7 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Configuración experimental eliminada para asegurar compatibilidad local estándar
 };
 
 export default nextConfig;
